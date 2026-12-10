@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishful AI - Manifest Your Dreams</title>
+    <meta name="description"
+        content="Wishful AI helps you manifest your dreams into reality. Create, track, and achieve your goals with a beautiful and intuitive experience.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="assets/wishful_icon_transparent_bg.png">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="assets/wishful_icon_transparent_bg.png" alt="Wishful AI Logo" class="logo">
+            <span class="brand-name">Wishful AI</span>
+        </div>
+        <a href="#" class="btn-primary small" onclick="openModal(); return false;">Get Early Access</a>
+    </nav>
+
+    <header class="hero-section parallax-bg" id="home">
+        <div class="hero-content">
+            <h1 class="fade-in-up">Turn Your Wishes Into Reality</h1>
+            <p class="fade-in-up delay-1">The ultimate tool to visualize, plan, and achieve your life goals.</p>
+            <a href="#download" class="btn-primary fade-in-up delay-2">Start Manifesting</a>
+        </div>
+        <div class="scroll-indicator fade-in">
+            <span>Scroll</span>
+            <div class="arrow">↓</div>
+        </div>
+    </header>
+
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-title reveal">Why Wishful AI?</h2>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="icon">✨</div>
+                    <h3>Visualize Goals</h3>
+                    <p>Create beautiful vision boards and keep your dreams in sight every day.</p>
+                </div>
+                <div class="feature-card reveal delay-1">
+                    <div class="icon">🚀</div>
+                    <h3>Track Progress</h3>
+                    <p>Break down big dreams into actionable steps and celebrate every milestone.</p>
+                </div>
+                <div class="feature-card reveal delay-2">
+                    <div class="icon">🔒</div>
+                    <h3>Private & Secure</h3>
+                    <p>Your dreams are personal. We keep your data safe and private.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="parallax-section parallax-bg-2">
+        <div class="overlay-content reveal">
+            <h2>"The future belongs to those who believe in the beauty of their dreams."</h2>
+            <p>- Eleanor Roosevelt</p>
+        </div>
+    </section>
+
+    <section class="download-section" id="download">
+        <div class="container">
+            <h2 class="reveal">Ready to Craft Your Future?</h2>
+            <p class="reveal">Join the waitlist today and start your journey.</p>
+            <div class="download-buttons reveal">
+                <a href="#" class="btn-primary" onclick="openModal(); return false;">Get Early Access</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="assets/wishful_icon_transparent_bg.png" alt="Wishful AI">
+                    <span>Wishful AI</span>
+                </div>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="delete-account.html">Delete Account</a>
+                    <a href="#">Contact</a>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://www.instagram.com/wishfulai.app/" target="_blank" class="social-icon instagram"
+                        aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2024 Wishful AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- Early Access Modal -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Join the Waitlist</h2>
+            <p>Be the first to know when we launch.</p>
+
+            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+            <form id="early-access-form"
+                action="https://docs.google.com/forms/d/e/1FAIpQLSeAp5z4m_-UfaVQAsh6yAba9fghG_t6-SB5qNbms_-Zh5vj-w/formResponse"
+                method="post" target="hidden_iframe" onsubmit="showSuccess()">
+
+                <div class="form-group">
+                    <input type="text" name="entry.650009225" required placeholder="Your Name" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <input type="email" name="entry.1616875759" required placeholder="Your Email" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <select name="entry.723666483" class="form-input select-input">
+                        <option value="" disabled selected>Select Platform</option>
+                        <option value="iOS">iOS</option>
+                        <option value="Android">Android</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">Join Waitlist</button>
+            </form>
+
+            <div id="success-message" style="display:none; text-align: center;">
+                <div class="icon" style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+                <h3>You're on the list!</h3>
+                <p>We'll be in touch soon.</p>
+                <button class="btn-primary small" onclick="closeModal()" style="margin-top: 1rem;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
