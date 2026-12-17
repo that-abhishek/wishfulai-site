@@ -2,330 +2,235 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wishful: one small step</title>
-<meta name="description" content="Too big to start? Say what's going on and Wishful gives you one small step. In beta on Android and iPhone.">
-<link rel="canonical" href="https://wishfulai.app/">
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://wishfulai.app/">
-<meta property="og:title" content="Too big to start?">
-<meta property="og:description" content="Wishful gives you one small step.">
-<meta property="og:image" content="https://wishfulai.app/share.png">
-<meta property="og:image:alt" content="A blank page that asks: Everyone’s stuck on something. What’s yours?">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F29F05">
-<link rel="preload" href="bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishful</title>
+<meta name="claude:search" content="Landing page for Wishful, a phone app that plays your own line in your earbuds ten minutes before a moment you dread. Scrolling plays the ten minutes before a hard meeting: a clock runs from 11:50 to 12:00, a full-width heartbeat races then slows, the screen shakes then steadies, with one big word per feeling. Ends with links to join the Android and iPhone beta.">
+<meta name="description" content="You know what to say. Then, ten minutes before, you freeze. Wishful puts your own line in your ears, right before the moment.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%23f6a81c'/%3E%3Cpath d='M262,450 A250,250 0 0 1 762,450 V820 Q762,860 722,860 H302 Q262,860 262,820 Z' fill='%23191918'/%3E%3Ccircle cx='512' cy='540' r='160' fill='%23e8950c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Syne:wght@800&family=Poppins:wght@500;600;800&display=swap" rel="stylesheet">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='live'</script>
 <style>
-@font-face{font-family:Bricolage;src:url(bricolage-500.woff2);font-weight:500;font-display:swap}
-@font-face{font-family:Bricolage;src:url(bricolage-700.woff2);font-weight:700;font-display:swap}
-@font-face{font-family:Bricolage;src:url(bricolage-800.woff2);font-weight:800;font-display:swap}
-@font-face{font-family:Unbounded;src:url(unbounded.ttf);font-weight:700;font-display:swap}
-:root{color-scheme:light;--amber:#F29F05;--rani:#D6246E;--teal:#0E5E5A;--night:#062523;--cream:#FDEBC8;--ink:#141414;--bar:76px;--side:clamp(20px,5vw,72px)}
+:root{--ink:#121211;--paper:#f6f1e7;--sf:#f6a81c;--sfd:#e8950c;--tc:#c2410c;--side:clamp(20px,5vw,64px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font:500 18px/1.5 Bricolage,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom,0px))}
-h1,h2,h3,p,ol,figure{margin:0}
-h1,h2,h3{font-weight:800;letter-spacing:-.045em;line-height:.9}
-a{color:inherit;font-weight:700;text-underline-offset:4px}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+html{color-scheme:light}
+body{margin:0;background:var(--ink);color:#fff;font:500 18px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.hand{font-family:'Gochi Hand',cursive;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:26px;background:#fff;color:var(--ink);font:600 16px Poppins,sans-serif;text-decoration:none}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sf);outline-offset:3px}
 
-/* the opening: one desk, time passing, and the light coming on when Wishcraft answers */
-.hero{position:relative;height:calc(100svh - var(--bar));min-height:440px;display:flex;flex-direction:column;overflow:hidden;background:var(--cream)}
-.stage{flex:1;min-height:0;position:relative;overflow:hidden;container-type:size;border-bottom:4px solid var(--ink);cursor:pointer;--k:min(1cqh,1.28cqw)}
-.sky,.lit{position:absolute;inset:0}.lit{background:var(--amber)}
-.top{position:absolute;z-index:6;left:var(--side);right:var(--side);top:8px;display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800;letter-spacing:-.03em}.top svg{width:38px;height:38px}.eg{margin-left:auto;font-size:14px;font-weight:700;letter-spacing:0}
-.sun{position:absolute;width:calc(var(--k)*21);aspect-ratio:1;border-radius:50%;background:var(--cream);border:4px solid var(--ink);left:50%;top:calc(50px + var(--k)*23);margin-left:calc(var(--k)*-10.5)}
-.when{position:absolute;left:0;right:0;top:calc(50px + var(--k)*1);text-align:center;line-height:1}
-.day{font-weight:700;font-size:max(15px,calc(var(--k)*3.6))}
-.clock{font:700 calc(var(--k)*12.6)/1.1 Unbounded,sans-serif;display:flex;justify-content:center;margin-top:calc(var(--k)*.6)}.clock i{font-style:normal;width:.9em;text-align:center}.clock i.c{width:.38em}.clock b{font-size:.36em;align-self:flex-end;margin:0 0 .42em .3em}
-.talk{position:absolute;left:50%;transform:translateX(-50%);width:min(88cqw,calc(var(--k)*118));top:calc(50px + var(--k)*22);bottom:36cqh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.who{display:flex;align-items:center;gap:.35em;font-weight:700;font-size:max(15px,calc(var(--k)*3.7));line-height:1.2;margin-bottom:.3em}.who svg{width:2.5em;height:2.5em;overflow:visible}.who path{fill:#fff}.who:has(svg){flex-direction:column;gap:.15em}
-.line{font-weight:800;font-size:calc(var(--k)*7.5);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
-.sheet{position:absolute;left:50%;bottom:-6px;width:min(72cqw,calc(var(--k)*62));height:31cqh;background:#fff;border:4px solid var(--ink);border-radius:14px 14px 0 0;padding:calc(var(--k)*2.6) calc(var(--k)*4);text-align:left;line-height:1.25;color:var(--ink)}
-.sheet b{display:block;font-weight:800;letter-spacing:-.03em;font-size:calc(var(--k)*4.6)}.sheet span{font-size:max(15px,calc(var(--k)*4.2));font-weight:500}
-.count{position:absolute;right:calc(var(--k)*4);top:calc(var(--k)*3.2);font-size:max(13px,calc(var(--k)*2.9));font-weight:700;font-style:normal}
-.caret{display:inline-block;width:.11em;min-width:3px;height:1.05em;background:var(--rani);vertical-align:-.18em;margin-left:.06em}
-.mug{position:absolute;bottom:0;height:min(33cqh,42cqw);aspect-ratio:1.2;left:50%}.mug svg{width:100%;height:100%;overflow:visible}
-.ask{position:absolute;left:50%;bottom:-6px;width:min(90cqw,calc(var(--k)*92));height:calc(100cqh - 62px - var(--k)*22);background:#fff;border:4px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:calc(var(--k)*2)}
-.ask .star{width:calc(var(--k)*11);height:calc(var(--k)*11);margin-bottom:calc(var(--k)*2)}.ask svg{overflow:visible;width:100%;height:100%}
-.ask p{margin:0;font-weight:700;font-size:calc(var(--k)*5);line-height:1.1;letter-spacing:-.02em}.ask h2{margin:calc(var(--k)*1.4) 0 0;font-weight:800;font-size:min(calc(var(--k)*10.6),12cqw);line-height:1;letter-spacing:-.045em;white-space:nowrap}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.say{padding:14px var(--side) clamp(16px,3vh,32px);display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
-h1{font-size:clamp(27px,3vw,44px);font-weight:800;line-height:1.04;letter-spacing:-.035em;margin:0;text-wrap:balance}
-.say p{font-size:16px;margin-top:8px;text-wrap:balance}
-noscript ol{list-style:none;padding:0 var(--side);font-weight:800;line-height:1;letter-spacing:-.04em}
+/* ---------- the ten minutes ---------- */
+#ten{position:relative}
+html.live #ten{height:1500svh}
+#stage{position:relative;min-height:100svh;overflow:hidden;background:var(--ink)}
+html.live #stage{position:sticky;top:0;height:100lvh}
+#beat{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#vig{position:absolute;inset:0;pointer-events:none;z-index:3}
+#beat{z-index:2}
+#door{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
+.top{position:absolute;left:var(--side);right:var(--side);top:22px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font:600 19px Poppins;text-decoration:none}
+.brand svg{width:32px;height:32px}
+.top .btn{min-height:42px;padding:0 20px;font-size:14px}
+#clock{position:absolute;left:var(--side);top:84px;font:600 clamp(18px,2vw,24px) Poppins;letter-spacing:.02em;z-index:4;font-variant-numeric:tabular-nums}
+#bpm{position:absolute;right:var(--side);top:84px;font:600 clamp(18px,2vw,24px) Poppins;z-index:4;font-variant-numeric:tabular-nums;display:flex;gap:10px;align-items:center}
+#bpm i{width:12px;height:12px;border-radius:50%;background:var(--tc)}
 
-/* Abhishek */
-.hi{background:var(--amber);display:flex;align-items:center;justify-content:center;gap:clamp(40px,7vw,120px);padding:clamp(56px,7vw,104px) var(--side)}
-.hi img{display:block;flex:none;width:min(580px,42vw,64svh);height:auto;border:3px solid var(--ink)}
-.hi h2{font-size:clamp(56px,7.4vw,112px)}
-.hi p{font-size:clamp(20px,1.9vw,26px);line-height:1.4;margin-top:24px;max-width:24em}
-.hi .links{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:18px}
-.hi .links a{padding-block:8px}
-#android,#iphone{scroll-margin-top:28px}
+.intro{position:absolute;left:var(--side);right:44%;bottom:12svh;z-index:4}
+.intro h1{font:800 clamp(40px,6.8vw,130px)/.9 Syne,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:0}
+.intro p{font-size:clamp(22px,2.6vw,34px);margin:18px 0 0;line-height:1.2}
+.intro .skip{display:inline-block;margin-top:14px;font-size:20px;text-decoration:none;opacity:.8}
 
-.band{padding:clamp(64px,9vw,130px) var(--side)}
-/* three sentences, each smaller */
-.how{background:#fff}
-.how h2{text-wrap:balance}
-.how p{font-size:clamp(18px,1.6vw,22px);max-width:30em;margin-top:clamp(16px,2vw,30px)}
-.how h2+p+h2{margin-top:clamp(44px,6vw,84px)}
-.how h2:nth-of-type(1){font-size:clamp(60px,12.4vw,196px)}
-.how h2:nth-of-type(2){font-size:clamp(42px,7.4vw,112px)}
-.how h2:nth-of-type(3){font-size:clamp(30px,4.2vw,62px)}
+.th{position:absolute;left:var(--side);right:48%;bottom:12svh;z-index:4;opacity:0;pointer-events:none}
+.th b{display:block;white-space:nowrap;font:800 clamp(40px,6vw,116px)/.9 Syne,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.th span{display:block;font-size:clamp(22px,2.8vw,38px);line-height:1.2;margin-top:14px;max-width:24ch}
+#blank b i{display:inline-block;font-style:normal}
+#line{position:absolute;left:var(--side);right:50%;top:26svh;z-index:4;opacity:0}
+#line small{display:flex;align-items:center;gap:10px;font:600 15px Poppins;opacity:.85;margin-bottom:12px}
+#line small:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--sf)}
+#line p{font:400 clamp(40px,6vw,92px)/1.05 'Gochi Hand',cursive;margin:0;max-width:17ch}
+#line p em{font-style:normal;opacity:.12;transition:opacity .25s}
+#line p em.on{opacity:1}
 
-.words{background:var(--teal);color:#fff}
-.words h2{font-size:clamp(34px,4.6vw,64px)}
-.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-top:40px}
-.path h3{font-size:25px;line-height:1.1;letter-spacing:-.025em;margin-bottom:10px}
-.keep{margin-top:40px;max-width:46em}
-.keep+.keep{margin-top:14px}
+/* when motion is off: the thoughts read as a plain column */
+html:not(.live) .th,html:not(.live) #line{position:static;opacity:1;padding:0 var(--side) 64px}
+html:not(.live) .intro{position:static;padding:160px var(--side) 64px}
+html:not(.live) #beat,html:not(.live) #clock,html:not(.live) #bpm{display:none}
 
-.get{background:var(--cream);scroll-margin-top:0}
-.get h2{font-size:clamp(30px,3.4vw,46px);line-height:1}
-.os{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(40px,8vw,120px);margin-top:36px}
-.os h3{font-size:25px;letter-spacing:-.025em}
-.os ol{list-style:none;padding:0;margin-top:8px}
-.os li{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:2px solid var(--ink)}
-.os .btn{flex:none;background:var(--ink);color:#fff;text-decoration:none;border-radius:24px;padding:11px 20px;font-size:17px}
-.fine{margin-top:34px;max-width:44em;font-size:17px}
+/* ---------- after ---------- */
+.after{background:var(--paper);color:var(--ink);padding:110px var(--side) 40px}
+.after h2{font:800 clamp(38px,6vw,90px)/.95 Syne,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 28px}
+.after h2 .hand{text-transform:none;letter-spacing:0;font-size:.62em;color:var(--tc);display:block;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin:56px 0 0}
+.steps div{border-top:3px solid var(--ink);padding-top:18px}
+.steps b{display:block;font:800 22px/1.15 Poppins;margin-bottom:6px}
+.steps p{margin:0;color:#5e5a53;font-size:17px}
+.moments{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:72px;font-size:clamp(22px,2.6vw,34px);line-height:1.2}
+.moments span{font-family:'Gochi Hand',cursive;font-weight:400}
+.moments span:not(:last-child):after{content:" ·";color:#b5ad9f}
+.kind{margin-top:72px;display:flex;flex-wrap:wrap;gap:12px}
+.kind span{background:#e9e1d2;border-radius:99px;padding:10px 20px;font-size:16px;font-weight:600}
 
-footer{background:var(--ink);color:#fff;padding:26px var(--side);display:flex;flex-wrap:wrap;gap:4px 24px;font-size:16px;align-items:center}
-footer a{padding-block:8px}
-footer span{margin-right:auto}
+.join{background:var(--sf);color:var(--ink);padding:110px var(--side);position:relative;overflow:hidden}
+.join:after{content:"";position:absolute;width:760px;height:760px;border-radius:50%;background:var(--sfd);right:-260px;top:-380px}
+.join .in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:end}
+.join h2{font:800 clamp(48px,7.6vw,120px)/.9 Syne,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:0}
+.join .hand{font-size:clamp(24px,2.6vw,34px);margin:18px 0 0}
+.os{background:var(--paper);border-radius:28px;padding:24px 26px;margin-bottom:14px}
+.os b{display:block;font:800 22px Poppins;margin-bottom:4px}
+.os ol{margin:6px 0 16px;padding-left:20px;font-size:15px;color:#4a463f}
+.os li a{font-weight:600}
+.os .btn{background:var(--ink);color:#fff;width:100%}
+footer{background:var(--ink);color:#bdb5a6;padding:36px var(--side) 48px;display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
 
-/* install, always one tap away */
-.bar{position:fixed;inset:auto 0 0;z-index:5;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--bar);padding:10px var(--side) calc(10px + env(safe-area-inset-bottom,0px))}
-.bar .main{display:flex;gap:12px}
-.bar .main a{display:flex;align-items:center;min-height:52px;padding:8px 22px;border-radius:26px;background:#fff;color:var(--ink);text-decoration:none;font-weight:800;line-height:1.15}
-.bar .more{font-size:16px;padding-block:12px}
-
-@media(max-width:760px){
- .say{display:block}
- .hi{display:block;padding:0 0 56px}
- .hi img{width:100%;max-width:640px;margin-inline:auto;border-width:0 0 3px}
- .hi div{padding:34px var(--side) 0}
- .path,.os{grid-template-columns:minmax(0,1fr)}
- .bar{gap:10px}.bar .main a{padding-inline:16px;font-size:16px;white-space:nowrap}.bar .more{white-space:nowrap}
-}
-@media(max-height:700px){h1{font-size:25px}.say p.what{margin-top:5px}}
-@media(max-height:600px){.hero{min-height:0}.say{padding-bottom:10px}}
-@media(max-width:350px){.bar .main a{padding-inline:13px;font-size:15px}.bar .more{font-size:14px}}
-/* photo in a box, with the logo's hard shadow */
-.hi figure{flex:none;width:min(580px,42vw,64svh)}
-.hi figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:4px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--ink)}
-/* the line carries on through the three steps, with the logo's three dots */
-.how{position:relative}
-.how h2,.how p{margin-left:clamp(38px,5vw,76px)}
-.how h2{position:relative;line-height:.98}
-.how h2::before{content:"";position:absolute;z-index:1;box-sizing:border-box;border:3px solid var(--ink);border-radius:50%;width:var(--d);height:var(--d);top:calc(.5em - var(--d)/2);left:calc(-1*clamp(38px,5vw,76px) + 13px - var(--d)/2)}
-.how h2:nth-of-type(1){--d:26px}.how h2:nth-of-type(1)::before{background:var(--rani)}
-.how h2:nth-of-type(2){--d:20px}.how h2:nth-of-type(2)::before{background:var(--amber)}
-.how h2:nth-of-type(3){--d:15px}.how h2:nth-of-type(3)::before{background:#fff}
-.how h2:not(:nth-of-type(3))::after{transform:scaleY(var(--p,1));transform-origin:top;content:"";position:absolute;width:8.5px;box-sizing:border-box;background:var(--rani);border:solid var(--ink);border-width:0 2px;left:calc(-1*clamp(38px,5vw,76px) + 8.75px);top:.5em;height:var(--run,0)}
-@media(min-width:761px){.say{justify-content:center;text-align:center}}
-@media(max-width:760px){.hi{padding:48px var(--side) 56px}.hi figure{width:100%;max-width:420px;margin-inline:auto}.hi figure img{max-width:none}.hi div{padding:34px 0 0}
- .how h2:nth-of-type(1){font-size:clamp(46px,14vw,100px)}}
-/* a narrow window that is not a phone shows both buttons, so the link has no room */
-@media(max-width:470px){.bar.both .more{display:none}}
-.bar .main a{flex:none}
-/* on scroll: only when the script has switched it on, so nothing stays hidden without it */
-.rise{opacity:0;transform:translateY(32px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}.rise.in{opacity:1;transform:none}
-.move .how h2::before{transform:scale(0);transition:transform .35s cubic-bezier(.2,1.6,.4,1)}.move .how h2.hit::before{transform:none}
-.how h2 .rise{display:block;text-wrap:balance}
-.hi figure.rise{transform:translate(-32px,0) rotate(-3deg)}.hi figure.rise.in{transform:none}
-@container(max-height:370px){.who:has(svg){flex-direction:row;gap:.35em}.who svg{width:1.6em;height:1.6em}}
-@media(max-height:500px){.hero{min-height:0}.say{padding-block:8px}.bar{min-height:64px;padding-block:6px}:root{--bar:64px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* the desk carries on into Abhishek's section, so the headline is not a stripe between two ambers */
-.hi{background:var(--cream)}
-/* phone on its side: the clock on the left, the story on the right */
-@media(max-height:500px) and (min-width:600px){
- .when{right:56%;top:50%;translate:0 -42%}.day{font-size:18px}.clock{font-size:min(calc(var(--k)*25),8cqw)}
- .talk{left:70%;width:56cqw;top:34px;bottom:39cqh}.line{font-size:calc(var(--k)*11.5)}.who{font-size:16px}
- .sun,.sheet,.mug,.ask{left:70%}.sun{top:36px}.sheet{width:46cqw;height:35cqh}.sheet b,.sheet span{font-size:17px}.mug{height:33cqh}
- .ask{width:50cqw;height:calc(100cqh - 16px)}.ask .star{width:calc(var(--k)*17);height:calc(var(--k)*17)}.ask p{font-size:calc(var(--k)*8.5)}.ask h2{font-size:calc(var(--k)*18)}
- .top{right:auto;gap:8px}.eg{margin-left:14px}
-}
-/* wide screens: no backdrop. The clock and the words take the left half, and what they're stuck on takes the right, at full size */
-@container (min-width:900px) and (min-height:371px){
- .when,.talk,.sheet,.mug,.ask,.sun{--w:min(1cqw,2.3cqh)}
- .when{left:var(--side);right:auto;top:calc(50cqh - var(--w)*14);text-align:left}.when.solo{top:calc(50cqh - var(--w)*6)}
- .day{font-size:calc(var(--w)*2.3);margin-left:calc(var(--w)*.5)}
- .clock{font-size:calc(var(--w)*9.6);justify-content:flex-start;margin-top:calc(var(--w)*.5)}
- .talk{left:var(--side);width:47cqw;top:calc(50cqh + var(--w)*1.6);bottom:auto;align-items:flex-start;text-align:left;margin-left:calc(var(--w)*.5);--tx:0%}
- .who{font-size:calc(var(--w)*1.75);margin-bottom:.4em}.who svg{width:1.9em;height:1.9em}.who:has(svg){flex-direction:row;gap:.4em}
- .line{font-size:calc(var(--w)*4.1)}
- .sun{left:88cqw;top:9cqh;width:calc(var(--w)*25);margin-left:calc(var(--w)*-12.5)}
- .sheet{left:73cqw;width:calc(var(--w)*38);height:82cqh;padding:calc(var(--w)*2.8) calc(var(--w)*3);border-radius:calc(var(--w)*1.4) calc(var(--w)*1.4) 0 0;box-shadow:calc(var(--w)*.7) 0 0 var(--ink)}
- .sheet b{font-size:calc(var(--w)*3.4);margin-bottom:.35em}.sheet span{font-size:calc(var(--w)*2.75)}.sheet .caret{font-size:calc(var(--w)*2.75)}
- .clock i:first-child{width:auto}
- .count{right:calc(var(--w)*3);top:calc(var(--w)*3.9);font-size:calc(var(--w)*1.5);font-weight:700;font-style:normal;line-height:1.25}
- .mug{left:74.5cqw;bottom:0;height:min(62cqh,25.5cqw);aspect-ratio:1.2}
- .ask{left:74.5cqw;width:calc(var(--w)*43);height:88cqh;box-shadow:calc(var(--w)*.7) 0 0 var(--ink);border-radius:calc(var(--w)*1.8) calc(var(--w)*1.8) 0 0}
- .ask .star{width:calc(var(--w)*8);height:calc(var(--w)*8);margin-bottom:calc(var(--w)*1.6)}.ask p{font-size:calc(var(--w)*3.3)}.ask h2{font-size:calc(var(--w)*5.8);margin-top:calc(var(--w)*1)}
- .top{right:auto}.eg{margin-left:14px}
-}
-@media(min-width:900px) and (min-height:501px){.say{display:block;text-align:left;padding-block:18px}.say>div{display:flex;align-items:baseline;justify-content:space-between;gap:32px}.say h1{white-space:nowrap;font-size:clamp(27px,2.7vw,60px)}.say p.what{margin:0;text-align:right}}
-/* browsers without container units (before Safari 16, Chrome 105): no scene, just the question */
-@supports not (width:1cqw){
- .hero{height:auto;min-height:0}.stage{flex:none;background:var(--amber);padding:64px 20px 0}.stage>*{display:none}
- .stage>.top{display:flex;color:var(--ink)!important}.stage>.eg,.top .eg{display:none}
- .stage>.ask{display:flex;position:static;transform:none!important;width:auto;max-width:560px;height:auto;margin:0 auto;padding:30px 12px 34px}
- .ask .star{width:56px;height:56px;margin-bottom:10px;transform:none!important}.ask p{font-size:22px}.ask h2{font-size:44px;margin-top:8px}
+@media(max-width:800px){
+ .th,#line,.intro{right:var(--side)}
+ .th,.intro{bottom:7svh}
+ .th b,.intro h1{font-size:11.6vw}
+ #line{top:auto;bottom:7svh}
+ html.live #line p{max-width:none}
+ .steps,.join .in{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
 <body>
 
-<header class="hero" id="hero">
-  <p class="sr">Two examples. You say: I’ve been staring at this report for three hours. Wishcraft says: write one bad line, you can fix it later. You say: I’ve lived here a year and I know nobody. Wishcraft says: ask one person for a coffee. Everyone’s stuck on something. What’s yours?</p>
-  <div class="stage" id="stage" aria-hidden="true">
- <div class="sky" id="sky"></div><div class="sun" id="sun"></div><div class="lit" id="lit"></div>
- <div class="when" id="when"><div class="day" id="day"></div><div class="clock" id="clock"></div></div>
- <div class="talk" id="talk"><div class="who" id="who"></div><div class="line" id="line"></div></div>
- <div class="sheet" id="sheet"><b>The report</b><em class="count" id="count">0 words</em><span id="typed"></span><i class="caret" id="caret"></i></div>
- <div class="mug" id="m1"><svg viewBox="0 0 300 250"><g transform="translate(300 0) scale(-1 1)"><clipPath id="cup1"><path d="M20 62L30 186Q35 238 82 238H138Q185 238 190 186L200 62Z"/></clipPath><path d="M-14 236H234Q222 250 196 250H24Q-2 250 -14 236Z" fill="#fff" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><path d="M190 98C232 84 262 98 258 134C254 172 222 190 186 186" fill="none" stroke="#141414" stroke-width="29"/><path d="M190 98C232 84 262 98 258 134C254 172 222 190 186 186" fill="none" stroke="#fff" stroke-width="19"/><path d="M20 62L30 186Q35 238 82 238H138Q185 238 190 186L200 62Z" fill="#fff"/><g clip-path="url(#cup1)"><path d="M10 122Q110 146 210 122V156Q110 180 10 156Z" fill="#062523" stroke="#141414" stroke-width="5"/><path d="M52 60L60 186Q64 240 112 240H60L0 240V60Z" fill="#141414" opacity=".13"/></g><path d="M20 62L30 186Q35 238 82 238H138Q185 238 190 186L200 62Z" fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><ellipse cx="110" cy="62" rx="90" ry="20" fill="#fff" stroke="#141414" stroke-width="5"/><ellipse cx="110" cy="65" rx="76" ry="13" fill="#141414"/><path d="M86 34c-12-10 12-16 0-30M130 34c-12-10 12-16 0-30" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round"/></g></svg></div><div class="mug" id="m2"><svg viewBox="0 0 300 250"><g ><clipPath id="cup2"><path d="M20 62L30 186Q35 238 82 238H138Q185 238 190 186L200 62Z"/></clipPath><path d="M-14 236H234Q222 250 196 250H24Q-2 250 -14 236Z" fill="#fff" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><path d="M190 98C232 84 262 98 258 134C254 172 222 190 186 186" fill="none" stroke="#141414" stroke-width="29"/><path d="M190 98C232 84 262 98 258 134C254 172 222 190 186 186" fill="none" stroke="#F29F05" stroke-width="19"/><path d="M20 62L30 186Q35 238 82 238H138Q185 238 190 186L200 62Z" fill="#F29F05"/><g clip-path="url(#cup2)"><path d="M10 122Q110 146 210 122V156Q110 180 10 156Z" fill="#fff" stroke="#141414" stroke-width="5"/><path d="M168 60L160 186Q156 240 108 240H230V60Z" fill="#141414" opacity=".13"/></g><path d="M20 62L30 186Q35 238 82 238H138Q185 238 190 186L200 62Z" fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><ellipse cx="110" cy="62" rx="90" ry="20" fill="#F29F05" stroke="#141414" stroke-width="5"/><ellipse cx="110" cy="65" rx="76" ry="13" fill="#141414"/><path d="M86 34c-12-10 12-16 0-30M130 34c-12-10 12-16 0-30" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round"/></g></svg></div>
- <div class="ask" id="ask"><div class="star" id="star"><svg viewBox="0 0 100 100"><path d="M50.0 4.0L59.2 27.9L82.5 17.5L72.1 40.8L96.0 50.0L72.1 59.2L82.5 82.5L59.2 72.1L50.0 96.0L40.8 72.1L17.5 82.5L27.9 59.2L4.0 50.0L27.9 40.8L17.5 17.5L40.8 27.9Z" fill="#F29F05" stroke="#141414" stroke-width="7" stroke-linejoin="round"/></svg></div><p>Everyone’s stuck<br>on something.</p><h2>What’s yours?<i class="caret" id="caret2"></i></h2></div>
- <div class="top" id="top"><svg viewBox="14 6 80 92" aria-hidden="true"><g transform="rotate(-6 48 54)"><rect x="19" y="27" width="60" height="60" rx="15" fill="#141414" transform="translate(3.5 3.5)"/><rect x="19" y="27" width="60" height="60" rx="15" fill="#F29F05" stroke="#141414" stroke-width="3"/><path d="M32 82V54A17 17 0 0 1 66 54V82" fill="none" stroke="#141414" stroke-width="8.5"/><path d="M32 82V54A17 17 0 0 1 66 54V82" fill="none" stroke="#D6246E" stroke-width="4.2"/><path d="M37 82V55A12 12 0 0 1 61 55V82Z" fill="#fff"/><path d="M49 52.5L50.5 58.3L55.7 55.3L52.7 60.5L58.5 62L52.7 63.5L55.7 68.7L50.5 65.7L49 71.5L47.5 65.7L42.3 68.7L45.3 63.5L39.5 62L45.3 60.5L42.3 55.3L47.5 58.3Z" fill="#F29F05" stroke="#141414" stroke-width="2.4" stroke-linejoin="round"/></g><g stroke="#141414"><circle cx="76" cy="26" r="9" fill="#D6246E" stroke-width="2.6"/><circle cx="86" cy="41" r="5" fill="#fff" stroke-width="2.2"/><circle cx="64" cy="15" r="4" fill="#F29F05" stroke-width="2"/></g></svg> Wishful<span class="eg" id="eg">Example</span></div>
-</div>
-  <noscript><style>.stage{display:none}</style><ol><li style="font-size:18px;margin-top:16px">You say</li><li style="font-size:30px">“I’ve been staring at this for three hours.”</li><li style="font-size:18px;margin-top:16px">Wishcraft says</li><li style="font-size:30px">Write one bad line. You can fix it later.</li><li style="font-size:18px;margin-top:16px">You say</li><li style="font-size:30px">“I’ve lived here a year and I know nobody.”</li><li style="font-size:18px;margin-top:16px">Wishcraft says</li><li style="font-size:30px">Ask one person for a coffee.</li><li style="font-size:18px;margin-top:16px">Everyone’s stuck on something.</li><li style="font-size:30px">What’s yours?</li></ol></noscript>
-  <div class="say">
-    <div><h1>Too big to start? Wishful gives you one small step.</h1><p class="what">An app you talk to when you’re stuck. <span style="white-space:nowrap">Beta, 18+.</span></p></div>
+<section id="ten" aria-label="The ten minutes before">
+ <div id="stage">
+  <canvas id="beat" aria-hidden="true"></canvas>
+  <svg id="door" aria-hidden="true" preserveAspectRatio="none">
+   <g id="cam">
+    <polygon fill="#1b1a18" points="380,330 620,330 1900,-900 -900,-900"/>
+    <polygon fill="#2b2825" points="380,600 620,600 1900,1900 -900,1900"/>
+    <polygon fill="#222120" points="-900,-900 380,330 380,600 -900,1900"/>
+    <polygon fill="#222120" points="620,330 1900,-900 1900,1900 620,600"/>
+    <rect fill="#2f2c28" x="380" y="330" width="240" height="270"/>
+    <g stroke="#3a3632" stroke-width="1.5"><line x1="380" y1="600" x2="-900" y2="1900"/><line x1="620" y1="600" x2="1900" y2="1900"/><line x1="380" y1="330" x2="-900" y2="-900"/><line x1="620" y1="330" x2="1900" y2="-900"/></g>
+    <polygon id="spill" fill="#f6a81c" points="452,600 548,600 760,1900 240,1900" opacity=".06"/>
+    <path fill="#f6f1e7" d="M450,600 V500 A50,50 0 0 1 550,500 V600 Z"/>
+    <circle fill="#f6a81c" cx="500" cy="546" r="30"/>
+    <path id="rim" fill="none" stroke="#f6a81c" stroke-width="2.5" d="M450,600 V500 A50,50 0 0 1 550,500 V600"/>
+    <g id="leaf"><path fill="#121211" d="M450,600 V500 A50,50 0 0 1 550,500 V600 Z"/><rect fill="#f6f1e7" x="482" y="516" width="36" height="15" rx="3"/><text x="500" y="527.5" font-family="Poppins,sans-serif" font-weight="600" font-size="9" text-anchor="middle" fill="#121211">12:00</text><circle fill="#8b857a" cx="538" cy="560" r="3"/></g>
+   </g>
+   <g id="next" opacity="0"><path fill="#121211" d="M466,600 V530 A34,34 0 0 1 534,530 V600 Z"/><circle fill="#e8950c" cx="500" cy="552" r="22"/></g>
+  </svg>
+  <div id="vig" aria-hidden="true"></div>
+  <div class="top">
+   <a class="brand" href="#top" aria-label="Wishful"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#f6a81c"/><path d="M262,450 A250,250 0 0 1 762,450 V820 Q762,860 722,860 H302 Q262,860 262,820 Z" fill="#121211"/><circle cx="512" cy="540" r="160" fill="#e8950c"/></svg>Wishful</a>
+   <a class="btn" href="#join">Join the beta</a>
   </div>
-</header>
+  <div id="clock" aria-hidden="true">11:50:00</div>
+  <div id="bpm" aria-hidden="true"><i></i><span>124</span></div>
 
-<main>
-<section class="hi" id="hi">
-  <figure><img src="abhishek.jpg" width="1350" height="1620" alt="Abhishek standing on a rock high above the sea, hands on hips, smiling."></figure>
-  <div>
-    <h2>Hi, I’m Abhishek.</h2>
-    <p>I’m building Wishful. It’s early, so some things will break. Tell me what does: <a href="mailto:support@wishfulai.app">support@wishfulai.app</a></p>
-    <p class="links"><a href="https://thatabhishek.com/">thatabhishek.com</a><a href="https://www.linkedin.com/in/that-abhishek/">LinkedIn</a><a href="https://www.instagram.com/ai.transition/">@ai.transition</a></p>
+  <div class="intro" id="intro">
+   <h1>Ten<br>minutes</h1>
+   <p class="hand">before Meera's 12:00 with her boss. Scroll ↓</p>
+   <a class="skip hand" href="#after">skip to the app</a>
   </div>
+
+  <div class="th" id="dread"><b>Dread</b><span>It's loudest ten minutes before.</span></div>
+  <div class="th" id="blank"><b></b><span>Every word she rehearsed is gone.</span></div>
+  <div id="line"><small>Wishful · in your earbuds</small><p id="words"></p></div>
+  <div class="th" id="breathe"><b>Breathe</b><span>Her own words. She wrote them on Sunday.</span></div>
+  <div class="th" id="go"><b>Go</b><span>She only has to say the first sentence.</span></div>
+  <div class="th" id="lighter"><b>Lighter</b><span>She guessed 7. It was 4.</span></div>
+  <div class="th" id="again"><b>Again?</b><span>Five weeks on, the freeze is smaller. Yours can be too.</span></div>
+ </div>
 </section>
 
-<section class="band how" id="how">
-  <h2>Say what’s going on.</h2>
-  <p>A craving, a report that won’t start, a choice that keeps looping. Talk or type, however it comes out.</p>
-  <h2>Get one small step.</h2>
-  <p>Wishcraft, the AI inside Wishful, gives you one thing to do now. Still too big? It makes it smaller.</p>
-  <h2>Say how it went.</h2>
-  <p>Wishcraft remembers what helped, so the next step fits you better. You can see what it knows and make it forget any of it.</p>
+<section class="after" id="after">
+ <h2>Your words.<br>In your ears.<span class="hand">ten minutes before the moment.</span></h2>
+ <div class="steps">
+  <div><b>Book it</b><p>Tell Wishful what's coming and what you want to say.</p></div>
+  <div><b>Hear it</b><p>Your line arrives ten minutes before. One press plays it.</p></div>
+  <div><b>Keep it</b><p>One tap after. See it was easier than you feared.</p></div>
+ </div>
+ <div class="moments" id="moments"></div>
+ <div class="kind"><span>No streaks</span><span>No red</span><span>You choose what your lock screen shows</span><span>Friends only ever see "went"</span></div>
 </section>
 
-<section class="band words" id="words">
-  <h2>Where your words go</h2>
-  <div class="path">
-    <div><h3>Your phone</h3><p>Its speech service, usually Google’s or Apple’s, turns your voice into text. We never receive the audio.</p></div>
-    <div><h3>Our server</h3><p>Your words pass through it. It keeps your conversations for up to a year, and a backup so a new phone can bring everything back.</p></div>
-    <div><h3>Claude, by Anthropic</h3><p>Claude writes the reply. Anthropic normally deletes messages within 30 days, and by default doesn’t train its AI on them.</p></div>
-  </div>
-  <p class="keep">The people who make Wishful can read kept conversations, to learn what people need. You can turn that off in Settings, and the app works the same.</p>
-  <p class="keep">No ads, and we don’t sell your data. Delete everything from Settings at any time. The <a href="privacy.html">privacy policy</a> has the full details.</p>
-</section>
+<section class="join" id="join"><div class="in">
+ <div><h2>Your<br>turn.</h2><p class="hand">Open beta. Two minutes to join.</p></div>
+ <div>
+  <div class="os"><b>Android</b><ol><li>Join the <a href="https://groups.google.com/g/wishful-beta">Wishful beta group</a>.</li><li>Become a tester, then install from Google Play.</li></ol><a class="btn" href="https://play.google.com/apps/testing/com.diq.wishcraft.door">Join the Android beta</a></div>
+  <div class="os"><b>iPhone</b><ol><li>Open on your iPhone, get TestFlight if asked.</li><li>Tap Accept, then Install.</li></ol><a class="btn" href="https://testflight.apple.com/join/CVJJRs3E">Join on TestFlight</a></div>
+ </div>
+</div></section>
 
-<section class="band get" id="get">
-  <h2>Try the beta</h2>
-  <div class="os" id="os">
-    <div id="android"><h3>Android</h3>
-      <ol><li>1. Join the tester group to unlock the download. Use the Google account on your phone <a class="btn" data-g href="https://groups.google.com/g/wishful-beta" target="_blank" rel="noopener">Join</a></li>
-      <li>2. Become a tester, then install from Google Play <a class="btn" href="https://play.google.com/apps/testing/com.diq.wishcraft.door" target="_blank" rel="noopener">Open</a></li></ol></div>
-    <div id="iphone"><h3>iPhone</h3>
-      <ol><li>1. Install TestFlight, Apple’s app for trying betas <a class="btn" href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener">Get</a></li>
-      <li>2. Open the beta on your iPhone, then accept and install <a class="btn" href="https://testflight.apple.com/join/CVJJRs3E" target="_blank" rel="noopener">Open</a></li></ol></div>
-  </div>
-  <p class="fine">Wishful is for people aged 18 and over. Wishcraft is an AI. It can be wrong, and it isn’t a doctor or therapist. The two moments at the top of this page are examples we wrote.</p>
-</section>
-</main>
-
-<footer><span>Created by <a href="https://thatabhishek.com/">Abhishek Shukla</a></span><a href="https://www.instagram.com/wishfulai.app/">@wishfulai.app</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></footer>
-
-<aside class="bar" aria-label="Install"><div class="main" id="main"><a href="#android">Android beta</a><a href="#iphone">iPhone beta</a></div><a class="more" id="more" href="#hi">Who’s behind it?</a></aside>
+<footer>
+ <span>Wishful is not therapy or medical care. In crisis in India, call 112 or Tele-MANAS on 14416. Questions: support@wishfulai.app</span>
+ <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete your account</a><a href="https://www.instagram.com/wishfulai.app/">Instagram</a></nav>
+</footer>
 
 <script>
 {
-const $=id=>document.getElementById(id),hero=$('hero');
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-{
-// All timings, in ms. Everything on screen is worked out from one number, t,
-const T={run:400,ran:1900, say1:1700,ans1:3800,do1:6000,typed:7100, two:8000,say2:8300,ans2:10200,do2:12000,met:12700, land:13700,end:14700};
-const COPY=[[T.say1,T.ans1,0,'I’ve been staring at this for three hours.'],[T.ans1,T.two-240,1,'Write one bad line. You can fix it later.'],
-            [T.say2,T.ans2,0,'I’ve lived here a year and I know nobody.'],[T.ans2,T.do2,1,'Ask one person for a coffee.']];
-const LINE='This is my one bad line.';
-const INK='#141414',STAR=$('star').innerHTML;
-const C={amber:[242,159,5],rani:[214,36,110],teal:[14,94,90],night:[6,37,35]},rgb=a=>`rgb(${a.map(Math.round)})`;
-const cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,d)=>cl((t-a)/d),io=x=>x<.5?4*x*x*x:1-(2-2*x)**3/2,out=x=>1-(1-x)**3,back=x=>x<=0?0:1+2.2*(x-1)**3+1.2*(x-1)**2,mix=(a,b,x)=>a.map((v,i)=>v+(b[i]-v)*x);
-const hm=m=>(Math.floor(m/60)%12||12)+':'+String(Math.floor(m)%60).padStart(2,'0')+(m%1440<720?'a':'p');
-let now,mine;const tick=()=>{const d=new Date(),h=d.getHours();now=h*60+d.getMinutes();mine=h>=6&&h<17?C.amber:h>=17&&h<20?C.rani:C.night};tick();   // the visitor's own time, never sent anywhere
-let last={};const set=(k,v,f)=>{if(last[k]!==v){last[k]=v;f(v)}};
-function draw(t){
- // the clock: races while they're stuck, then moves a few minutes, then days, then lands on the visitor's own time
- const run=io(p(t,T.run,T.ran-T.run));let m=1120+180*run,day='Tuesday';m=m<1300?Math.floor(m/4)*4:m;
- if(t>=T.do1)m=1300+Math.floor(6*p(t,T.do1,T.typed-T.do1));
- if(t>=T.two){m=965;day='Sunday'}if(t>=T.do2){m=1110;day='Thursday'}if(t>=T.land){m=now;day='Right now'}
- const roll=[T.two,T.do2,T.land].map(a=>p(t,a-160,320)).find(x=>x>0&&x<1)??0;                // the clock flips over when it jumps
- set('clock',hm(m),v=>$('clock').innerHTML=[...v].map(c=>c=='a'||c=='p'?`<b>${c}m</b>`:`<i${c==':'?' class="c"':''}>${c}</i>`).join(''));set('day',day,v=>$('day').textContent=v);
- $('when').style.transform=`scaleY(${Math.abs(Math.cos(roll*Math.PI)).toFixed(3)})`;
- $('when').classList.toggle('solo',t>=T.do2);   // no words beside it: it moves to the middle while it's flipping
- // the sky: day, dusk, night
- let s=run<.5?mix(C.amber,C.rani,run*2):mix(C.rani,C.night,run*2-1);
- if(t>=T.do1)s=mix(C.amber,C.teal,io(p(t,T.two-200,400)));if(t>=T.ans2)s=C.teal;if(t>=T.do2-200)s=mix(C.amber,C.rani,io(p(t,T.do2-200,400)));if(t>=T.land-200)s=mix(C.rani,mine,io(p(t,T.land-200,400)));
- $('sky').style.background=rgb(s);
- $('sun').style.transform=`translateY(${run*125}cqh)`;$('sun').style.display=t<T.ran?'':'none';
- // Wishcraft answers: the light comes on, from its star outwards
- const a=t<T.two?T.ans1:T.ans2,off=t<T.two?T.two-200:T.do2-200,lit=t>=a&&t<off?out(p(t,a,520)):0;
- $('lit').style.clipPath=`circle(${lit*115}% at 50% 42%)`;
- const dark=!(lit>.35)&&s!==mine&&(s[0]+s[1]*2+s[2])/4<125||t>=T.land&&mine!==C.amber;
- const col=dark?'#fff':INK;for(const i of['when','talk','top'])set(i,col,v=>$(i).style.color=v);
- // who is talking
- const c=COPY.find(c=>t>=c[0]&&t<c[1]);set('line',c?c[3]:'',v=>{if(c){$('line').textContent=c[2]?v:'“'+v+'”';$('who').innerHTML=c[2]?STAR+'Wishcraft says':'You say'}});
- if(c){const i=p(t,c[0]+(c[2]?120:0),260),o=1-p(t,c[1]-120,120);$('talk').style.opacity=Math.min(i,o);$('talk').style.transform=`translate(var(--tx,-50%),${(1-out(i))*18}px)`;const sv=$('who').querySelector('svg');if(sv)sv.style.transform=`scale(${back(p(t,c[0],420))}) rotate(${(1-out(p(t,c[0],420)))*-90}deg)`}else $('talk').style.opacity=0;
- // the report: blank for three hours, then one line
- const n=Math.round(LINE.length*p(t,T.do1+150,T.typed-T.do1-150));set('n',n,v=>{const w=LINE.slice(0,v);$('typed').textContent=w;const n=w.trim()?w.trim().split(' ').length:0;$('count').textContent=n+(n==1?' word':' words')});
- $('sheet').style.transform=`translate(-50%,${io(p(t,T.two-260,420))*110}%)`;
- $('caret').style.opacity=t>=T.do1&&t<T.typed||Math.floor(t/450)%2==0?1:0;
- // one cup, then two
- const up=out(p(t,T.two+60,420)),two=out(p(t,T.do2+120,520)),gone=io(p(t,T.land-260,380));
- $('m1').style.transform=`translate(calc(-50% - ${two}*34%),${(1-up+gone)*115}%)`;$('m2').style.transform=`translate(calc(-11% + ${(1-two)*260}%),${gone*115}%)`;$('m2').style.visibility=two?'visible':'hidden';
- // the page is blank again, and now it's the visitor's
- $('ask').style.transform=`translate(-50%,${(1-out(p(t,T.land,520)))*104}%)`;const q=p(t,T.land+380,420);$('star').style.transform=`scale(${back(q)}) rotate(${(1-out(q))*-90}deg)`;
- $('caret2').style.opacity=t>T.end+3600||Math.floor((t-T.land)/450)%2==0?1:0;$('eg').style.opacity=t<T.land?1:0;
-}
-let t0;const rest=()=>{draw(T.end+9e3);setInterval(()=>{tick();draw(T.end+9e3)},5000)};   // afterwards their clock keeps time
-const step=n=>{t0??=n;const t=n-t0;draw(t);t<T.end+3700?requestAnimationFrame(step):rest()};
-document.fonts.load('700 20px Unbounded','0').catch(()=>{}).then(()=>still?rest():requestAnimationFrame(step));
-$('stage').onclick=()=>{if(t0!=null&&performance.now()-t0<T.land)t0=performance.now()-T.land};   // tap: skip to the question
-}
-
-// One install button for the phone they're holding. Android needs the group first, so it remembers when that's done.
-const ua=navigator.userAgent,main=$('main'),more=$('more'),link=(t,h)=>{main.innerHTML='';const a=document.createElement('a');a.textContent=t;a.href=h;if(h[0]!='#'){a.target='_blank';a.rel='noopener'}main.append(a);more.textContent='Other phone?';more.href='#get';return a};
-const saved=()=>{try{return localStorage.getItem('tapped')}catch{return null}};
-// Tapping the group link doesn't mean they joined, so step 1 stays in reach beside step 2.
-function android(){if(!saved()){link('Get the Android beta','#android');more.href='#iphone';return}
- link('Joined? Open Play','https://play.google.com/apps/testing/com.diq.wishcraft.door');more.textContent='Join the group';more.href='https://groups.google.com/g/wishful-beta'}
-function joined(){try{localStorage.setItem('tapped',1)}catch{}if(/Android/.test(ua))setTimeout(android,600)}
-document.querySelector('[data-g]').addEventListener('click',joined);
-if(/iPhone|iPad/.test(ua)){link('Get the iPhone beta','https://testflight.apple.com/join/CVJJRs3E');$('os').prepend($('iphone'))}
-else if(/Android/.test(ua))android();
-else{$('main').parentNode.classList.add('both');const turn=()=>{const past=id=>$(id).getBoundingClientRect().top<innerHeight*.6,[t,h]=past('words')?['','#words']:past('hi')?['Where your words go','#words']:['Who’s behind it?','#hi'];
- if(more.textContent!=t){more.textContent=t;more.href=h;more.hidden=!t}};addEventListener('scroll',turn,{passive:true});turn()}
-// the line between the three steps: from the middle of one dot to the next
-{const f=()=>{const h=[...document.querySelectorAll('.how h2')],m=e=>e.getBoundingClientRect().top+parseFloat(getComputedStyle(e).fontSize)*.5;h.slice(0,-1).forEach((e,i)=>e.style.setProperty('--run',m(h[i+1])-m(e)+'px'))};document.fonts.ready.then(f);addEventListener('resize',f)}
-// Scroll: each part rises in once; the line follows the reader down the three steps.
-if(!still){
- const steps=[...document.querySelectorAll('.how h2')];document.documentElement.classList.add('move');
- steps.forEach(h=>h.innerHTML=`<span>${h.innerHTML}</span>`);
- const eye=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');eye.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
- document.querySelectorAll('.hi figure,.hi div,.how h2 span,.how p,#words>*,#get>*').forEach(e=>{e.classList.add('rise');eye.observe(e)});
- const draw=()=>{const mark=innerHeight*.62;
-  if(scrollY+innerHeight>document.documentElement.scrollHeight-innerHeight*.12)document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));   // the end of the page can't scroll any higher
-  steps.forEach(h=>{const y=h.getBoundingClientRect().top+parseFloat(getComputedStyle(h).fontSize)*.5,run=parseFloat(h.style.getPropertyValue('--run'))||1;
-  h.classList.toggle('hit',y<=mark+1);h.style.setProperty('--p',Math.max(0,Math.min(1,(mark-y)/run)))})};
- addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);document.fonts.ready.then(draw)}
+ const $=i=>document.getElementById(i);
+ $('moments').innerHTML=['A 1:1 with your manager','your first gym class','the pitch','saying no at home','the first page','the call you keep putting off'].map(m=>`<span>${m}</span>`).join('');
+ const LINE="Meera, it's about the timeline, not about you.";
+ $('words').innerHTML=LINE.split(' ').map(w=>`<em>${w} </em>`).join('');
+ $('blank').querySelector('b').innerHTML=[...'Blank'].map(c=>`<i>${c}</i>`).join('');
+ if(document.documentElement.classList.contains('live')){
+  const cl=x=>x<0?0:x>1?1:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+  const ten=$('ten'),stage=$('stage'),cv=$('beat'),g=cv.getContext('2d'),vig=$('vig'),clock=$('clock'),bpmEl=$('bpm').lastElementChild;
+  const door=$('door'),cam=$('cam'),leaf=$('leaf'),rim=$('rim'),spill=$('spill'),nxt=$('next');
+  const view=()=>{const A=innerWidth/innerHeight,ph=A<1,Vw=ph?560:700*A,Vh=Vw/A,fx=ph?.5:.69,fy=ph?.4:.52;door.setAttribute('viewBox',`${500-fx*Vw} ${546-fy*Vh} ${Vw} ${Vh}`)};
+  view();addEventListener('resize',view);
+  const ems=[...$('words').children],blanks=[...$('blank').querySelectorAll('i')];
+  const TH=[['intro',-1,.07],['dread',.06,.17],['blank',.16,.29],['line',.28,.47],['breathe',.46,.57],['go',.6,.69],['lighter',.68,.82],['again',.81,1.2]].map(([id,a,b])=>({el:$(id),a,b}));
+  let p=0,phase=0,last=performance.now(),W=0,H=0,dpr=1;
+  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)};
+  size();addEventListener('resize',size);
+  const prog=()=>{const r=ten.getBoundingClientRect();p=cl(-r.top/(r.height-innerHeight))};
+  addEventListener('scroll',prog,{passive:true});prog();
+  // one heartbeat, as height over 0..1 of a beat
+  const PK=[[0,0],[.3,0],[.33,-.08],[.36,0],[.42,0],[.445,.14],[.475,-1],[.505,.42],[.53,0],[.6,0],[.66,-.18],[.72,0],[1,0]];
+  const pulse=x=>{for(let i=1;i<PK.length;i++)if(x<=PK[i][0]){const[a0,b0]=PK[i-1],[a1,b1]=PK[i];return b0+(b1-b0)*(x-a0)/(a1-a0)}return 0};
+  const frame=now=>{
+   const dt=Math.min(.05,(now-last)/1000);last=now;
+   const tense=1-ss(.3,.62,p);            // 1 = frozen, 0 = calm
+   const bpm=Math.round(64+60*tense - 8*ss(.8,1,p));
+   phase+=dt*bpm/60;
+   // colour: night -> paper -> saffron
+   const bg=p<.55?mix([18,18,17],[38,36,33],ss(.3,.55,p)):p<.66?mix([38,36,33],[246,241,231],ss(.565,.585,p)):mix([246,241,231],[246,168,28],ss(.78,.9,p));
+   const light=p>=.575;
+   stage.style.background=`rgb(${bg})`;stage.style.color=light?'#121211':'#fff';
+   // the screen shakes while she's frozen
+   const sh=tense*(p<.3?3+6*ss(.05,.28,p):3);
+   stage.style.transform=sh>.2?`translate(${(Math.random()-.5)*sh}px,${(Math.random()-.5)*sh}px)`:'none';
+   // tunnel vision closes in, then opens
+   const rad=34+66*(1-tense*ss(0,.25,p));
+   vig.style.background=`radial-gradient(circle at 50% 46%,transparent ${rad}%,rgba(0,0,0,${.75*tense*ss(0,.25,p)}) ${rad+28}%)`;
+   // heartbeat across the whole screen
+   g.clearRect(0,0,W,H);
+   const ph=W<800,amp=ph?H*(.025+.04*tense):H*(.04+.07*tense),y0=ph?H*.2:H*.24,per=Math.max(180,W/(2.2+3*tense));
+   g.lineWidth=light?3:2.5;g.lineJoin='round';g.strokeStyle=light?'rgba(18,18,17,.85)':`rgba(246,168,28,${.55+.45*tense})`;
+   g.beginPath();for(let x=0;x<=W;x+=1.5){const u=((x/per)+phase)%1;const y=y0+pulse(u)*amp;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+   // clock
+   const secs=p<.6?Math.round(600*ss(0,.6,p)):600;
+   const m=50+Math.floor(secs/60),s=secs%60;
+   clock.textContent=p<.66?(m>=60?'12:00:00':`11:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`):p<.8?'12:20':'Five weeks later';
+   bpmEl.textContent=bpm;
+   // her walk to the door, and through it
+   const bt=Math.max(0,-pulse(phase%1)),br=Math.sin(now/4500*6.283)*ss(.3,.34,p)*(1-ss(.5,.54,p));
+   // dread: the door throbs with every beat; her line: the scene breathes; go: through the door
+   const z=(p<.54?1+.35*ss(0,.3,p)+1.05*ss(.3,.54,p):2.4*Math.pow(8,ss(.54,.62,p)))*(1+.025*tense*bt)*(1+.02*br);
+   cam.setAttribute('transform',`translate(500 546) scale(${z}) translate(-500 -546)`);
+   const op=ss(.48,.56,p);leaf.setAttribute('transform',`translate(450 0) scale(${1-.94*op} 1) translate(-450 0)`);
+   rim.setAttribute('opacity',.35+.65*ss(.3,.5,p));spill.setAttribute('opacity',.05+.25*op);
+   const bk=tense*ss(.17,.24,p)*(1-ss(.27,.3,p));door.style.filter=bk>.02?`blur(${3*bk}px)`:'none';
+   cam.style.opacity=1-ss(.58,.6,p);
+   nxt.setAttribute('opacity',ss(.84,.9,p));
+   // thoughts
+   for(const t of TH){const o=ss(t.a,t.a+.025,p)*(1-ss(t.b-.025,t.b,p));t.el.style.opacity=o;t.el.style.transform=`translateY(${(1-o)*24}px)`}
+   blanks.forEach((c,i)=>{const k=tense*ss(.16,.24,p);c.style.transform=`translate(${Math.sin(i*2.1+now/90)*14*k}px,${Math.cos(i*1.7+now/110)*10*k}px)`;c.style.filter=`blur(${4*k*(1-ss(.26,.29,p))}px)`});
+   const shown=Math.floor(ss(.3,.42,p)*ems.length+.0001);ems.forEach((e,i)=>e.classList.toggle('on',i<shown));
+   requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+ }
 }
 </script>
 </body>
