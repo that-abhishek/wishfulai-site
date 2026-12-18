@@ -72,6 +72,13 @@ html:not(.live) #beat,html:not(.live) #clock,html:not(.live) #bpm{display:none}
 .kind{margin-top:72px;display:flex;flex-wrap:wrap;gap:12px}
 .kind span{background:#e9e1d2;border-radius:99px;padding:10px 20px;font-size:16px;font-weight:600}
 
+.maker{background:var(--paper);color:var(--ink);padding:20px var(--side) 110px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.maker img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:28px;display:block}
+.maker small{display:block;font:400 clamp(24px,2.4vw,32px) 'Gochi Hand',cursive;color:var(--tc);margin-bottom:6px}
+.maker h2{font:800 clamp(38px,6vw,90px)/.95 Syne,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 20px}
+.maker p{font-size:clamp(17px,1.6vw,21px);max-width:34ch;margin:0 0 22px;color:#3a362f}
+.maker p a{font-weight:600}
+.maker nav{display:flex;flex-wrap:wrap;gap:10px}.maker nav a{background:#e9e1d2;border-radius:99px;padding:10px 18px;font:600 15px Poppins;text-decoration:none}
 .join{background:var(--sf);color:var(--ink);padding:110px var(--side);position:relative;overflow:hidden}
 .join:after{content:"";position:absolute;width:760px;height:760px;border-radius:50%;background:var(--sfd);right:-260px;top:-380px}
 .join .in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:end}
@@ -87,6 +94,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
 footer a{text-decoration:none}footer a:hover{color:#fff}
 
 @media(max-width:800px){
+ .maker{grid-template-columns:minmax(0,1fr)}
+ .maker img{max-width:320px}
  .th,#line,.intro{right:var(--side)}
  .th,.intro{bottom:7svh}
  .th b,.intro h1{font-size:11.6vw}
@@ -150,6 +159,16 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  </div>
  <div class="moments" id="moments"></div>
  <div class="kind"><span>No streaks</span><span>No red</span><span>You choose what your lock screen shows</span><span>Friends only ever see "went"</span></div>
+</section>
+
+<section class="maker" id="maker" aria-labelledby="maker-h">
+ <img src="abhishek.jpg" alt="Abhishek standing on a rock high above the sea, hands on hips, smiling." loading="lazy">
+ <div>
+  <small>made by</small>
+  <h2 id="maker-h">Hi, I'm Abhishek.</h2>
+  <p>I'm building Wishful. It's early, so some things will break. Tell me what does: <a href="mailto:support@wishfulai.app">support@wishfulai.app</a></p>
+  <nav aria-label="Abhishek elsewhere"><a href="https://thatabhishek.com/">thatabhishek.com</a><a href="https://www.linkedin.com/in/that-abhishek/">LinkedIn</a><a href="https://www.instagram.com/ai.transition/">@ai.transition</a></nav>
+ </div>
 </section>
 
 <section class="join" id="join"><div class="in">
