@@ -8,7 +8,7 @@
 <meta name="description" content="You know what to say. Then, ten minutes before, you freeze. Wishful puts your own line in your ears, right before the moment.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%23f6a81c'/%3E%3Cpath d='M262,450 A250,250 0 0 1 762,450 V820 Q762,860 722,860 H302 Q262,860 262,820 Z' fill='%23191918'/%3E%3Ccircle cx='512' cy='540' r='160' fill='%23e8950c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Syne:wght@800&family=Poppins:wght@500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Inter:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400&family=Syne:wght@800&family=Poppins:wght@500;600;800&display=swap" rel="stylesheet">
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='live'</script>
 <style>
 :root{--ink:#121211;--paper:#f6f1e7;--sf:#f6a81c;--sfd:#e8950c;--tc:#c2410c;--side:clamp(20px,5vw,64px)}
@@ -72,6 +72,39 @@ html:not(.live) #beat,html:not(.live) #clock,html:not(.live) #bpm{display:none}
 .kind{margin-top:72px;display:flex;flex-wrap:wrap;gap:12px}
 .kind span{background:#e9e1d2;border-radius:99px;padding:10px 20px;font-size:16px;font-weight:600}
 
+.devices{background:var(--paper);color:var(--ink);padding:30px var(--side) 90px}
+.devices h2{font:800 clamp(38px,6vw,90px)/.95 Syne,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 40px}
+.devrow{display:flex;justify-content:center;align-items:flex-end;gap:36px;zoom:.86}
+.dev{display:flex;flex-direction:column;align-items:center;gap:14px}.dev>b{font:400 30px 'Gochi Hand',cursive;font-weight:400}
+.hw{background:#141413;padding:10px;box-shadow:0 24px 50px rgba(0,0,0,.18)}
+.hw.and{width:270px;height:560px;border-radius:38px}.hw.ios{width:270px;height:560px;border-radius:46px}.hw.pad{width:680px;height:490px;border-radius:34px;padding:16px}
+.scr{width:100%;height:100%;border-radius:30px;overflow:hidden;position:relative;background:#f7f3eb;font:500 12px/1.35 Inter,sans-serif;color:#191918}
+.ios .scr{border-radius:37px}.pad .scr{border-radius:20px}
+.cam{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#141413;z-index:3}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:12px;background:#141413;z-index:3}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 0;font:600 11px Inter}
+.lock{background:linear-gradient(170deg,#3a2c1c,#191918 70%);color:#fff;text-align:center;padding-top:62px}
+.lock .t{font:300 64px/1 Inter;letter-spacing:-1px}.lock .d{font:500 13px Inter;opacity:.8;margin-top:6px}
+.nt{position:absolute;left:12px;right:12px;top:200px;background:rgba(247,243,235,.94);color:#191918;border-radius:22px;padding:14px 14px 12px;text-align:left}
+.nt small{display:flex;align-items:center;gap:6px;font:600 10.5px Inter;color:#6f6a62}.nt small i{width:14px;height:14px;border-radius:4px;background:#f6a81c}
+.nt b{display:block;font:700 13px Inter;margin:6px 0 4px}.nt p{margin:0 0 10px;font:400 15px/1.3 'Source Serif 4',serif}
+.nt span{display:inline-block;background:#191918;color:#fff;border-radius:99px;padding:6px 14px;font:600 11.5px Inter}
+.bud{position:absolute;left:0;right:0;bottom:46px;font:600 11px Inter;opacity:.75}
+.app{padding:18px 16px 0}.app h4{font:700 22px Inter;margin:6px 0 12px}
+.mc{background:#f6a81c;border-radius:20px;padding:14px 15px;position:relative;overflow:hidden}.mc:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:#e8950c;right:-40px;top:-50px}
+.mc>*{position:relative;z-index:1}.mc small{display:block;font:600 10.5px Inter;color:#5a4416;margin-bottom:6px}.mc q{quotes:none;display:block;font:400 17px/1.28 'Source Serif 4',serif;margin-bottom:8px}
+.mc em{display:block;font-style:normal;font-size:10.5px;color:#5a4416;margin-bottom:10px}.mc span{display:inline-block;background:#191918;color:#fff;border-radius:99px;padding:8px 14px;font:600 11.5px Inter}
+.rw{padding:10px 0;border-bottom:1px solid #e6dfd2}.rw b{display:block;font:600 12.5px Inter}.rw i{font-style:normal;color:#6f6a62;font-size:11px}
+.tb{position:absolute;left:0;right:0;bottom:0;height:62px;border-top:1px solid #e6dfd2;display:flex;justify-content:space-around;align-items:center;font:600 11px Inter;color:#6f6a62}
+.tb .on{color:#191918}.tb u{text-decoration:none;width:44px;height:44px;border-radius:50%;background:#191918;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10.5px;margin-top:-22px}
+.home2{display:grid;grid-template-columns:46% 1fr;gap:22px;padding:14px 22px 0}
+.ring2{display:flex;align-items:center;gap:12px;margin-bottom:12px}.ring2 div{width:52px;height:52px;border-radius:50%;background:conic-gradient(#f6a81c 0 62%,#ece5d8 0);display:flex;align-items:center;justify-content:center}
+.ring2 div span{width:40px;height:40px;border-radius:50%;background:#f7f3eb;display:flex;align-items:center;justify-content:center;font:400 19px 'Source Serif 4',serif}.ring2 p{margin:0;font:600 11px Inter;color:#6f6a62}.ring2 p b{color:#191918;font-size:14px}
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.wg div{height:62px;border-radius:13px;background:#f6a81c;padding:7px 8px;font:400 14px 'Source Serif 4',serif}.wg small{display:block;font:600 9px Inter;color:#5a4416;margin-bottom:3px}.wg .s{background:#ece5d8}.wg .n{transform:rotate(-3deg);box-shadow:0 6px 12px rgba(0,0,0,.12)}
+.ptk{position:absolute;left:23%;bottom:16px;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;background:#191918;color:#fff;display:flex;align-items:center;justify-content:center;font:600 10.5px Inter}
+@media(max-width:1100px){.devrow{zoom:.7}}
+@media(max-width:800px){.devrow{flex-wrap:wrap;gap:18px 14px;zoom:.56}.dev.padd{order:-1;flex-basis:100%}}
+@media(max-width:420px){.devrow{zoom:.5}}
 .maker{background:var(--paper);color:var(--ink);padding:20px var(--side) 110px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .maker img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:28px;display:block}
 .maker small{display:block;font:400 clamp(24px,2.4vw,32px) 'Gochi Hand',cursive;color:var(--tc);margin-bottom:6px}
@@ -159,6 +192,30 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  </div>
  <div class="moments" id="moments"></div>
  <div class="kind"><span>No streaks</span><span>No red</span><span>You choose what your lock screen shows</span><span>Friends only ever see "went"</span></div>
+</section>
+
+<section class="devices" id="devices" aria-labelledby="dev-h">
+ <h2 id="dev-h">On Android,<br>iPhone and iPad.</h2>
+ <div class="devrow">
+  <div class="dev"><div class="hw and"><div class="scr lock"><span class="cam"></span>
+   <div class="t">11:50</div><div class="d">Thursday 18 December</div>
+   <div class="nt"><small><i></i>Wishful · now</small><b>Your 12:00 moment · in 10 min</b><p>It's about the timeline, not about you.</p><span>Hear it</span></div>
+   <div class="bud">Playing in your earbuds</div></div></div><b>Android</b></div>
+  <div class="dev"><div class="hw ios"><div class="scr"><span class="isl"></span><div class="sb"><span>11:42</span><span>●●● ▮</span></div>
+   <div class="app"><h4>Today</h4>
+    <div class="mc"><small>12:00 · 1:1 with her boss</small><q>Meera, it's about the timeline, not about you.</q><em>You've done harder: asked for Friday off.</em><span>Hear your line</span></div>
+    <div class="rw"><b>Last good one</b><i>Asked for Friday off · 7 → 4</i></div>
+    <div class="rw"><b>Gym, Saturday</b><i>Waiting · Saturday 08:00</i></div></div>
+   <div class="tb"><span class="on">Today</span><u>Talk</u><span>You</span></div></div></div><b>iPhone</b></div>
+  <div class="dev padd"><div class="hw pad"><div class="scr"><div class="sb"><span>11:42</span><span style="font-weight:600">Settings</span></div>
+   <div class="home2"><div><h4 style="font:700 22px Inter;margin:4px 0 10px">Today</h4>
+     <div class="mc"><small>12:00 · 1:1 with her boss</small><q>Meera, it's about the timeline, not about you.</q><span>Hear your line</span></div>
+     <div class="rw"><b>Gym, Saturday</b><i>Waiting · Saturday 08:00</i></div></div>
+    <div><h4 style="font:700 22px Inter;margin:4px 0 10px">You</h4>
+     <div class="ring2"><div><span>M</span></div><p><b>4</b> went &nbsp;<b>3</b> lighter</p></div>
+     <div class="wg"><div class="n"><small>16 Dec</small>7 → 4</div><div><small>11 Dec</small>6 → 3</div><div class="s"><small>09 Dec</small>Smaller one</div><div><small>04 Dec</small>Gym, first class</div><div class="s"><small>Nov</small>Said no</div><div><small>Nov</small>5 → 2</div></div></div></div>
+   <span class="ptk">Talk</span></div></div><b>iPad</b></div>
+ </div>
 </section>
 
 <section class="maker" id="maker" aria-labelledby="maker-h">
